@@ -27,11 +27,15 @@
   </form>
 
   <script type="module">
-    import { Wllama } from 'https://unpkg.com';
+    const CDN = 'https://unpkg.com';
+    const ESM = 'https://esm.unpkg.com';
+    const PKG = '/@wllama/wllama@2.1.1/esm/';
+
+    const { Wllama } = await import(ESM + PKG + 'index.js');
 
     const CONFIG_PATHS = {
-      'single-thread/wllama.wasm': 'https://unpkg.com',
-      'multi-thread/wllama.wasm': 'https://unpkg.com',
+      'single-thread/wllama.wasm': CDN + PKG + 'single-thread/wllama.wasm',
+      'multi-thread/wllama.wasm': CDN + PKG + 'multi-thread/wllama.wasm',
     };
 
     const statusEl = document.getElementById('status');
